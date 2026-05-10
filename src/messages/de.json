@@ -1,0 +1,138 @@
+{
+  "common": {
+    "brand": "Hills of Hems",
+    "loading": "Lädt …",
+    "back": "Zurück",
+    "close": "Schließen",
+    "open": "Öffnen",
+    "menu": "Menü",
+    "search": "Suchen",
+    "saving": "Wird gespeichert …",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen"
+  },
+  "nav": {
+    "home": "Startseite",
+    "shop": "Shop",
+    "collections": "Kollektionen",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "account": "Konto",
+    "cart": "Warenkorb",
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "language": "Sprache",
+    "b2b": "Geschäftskunden",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "home": {
+    "title": "Hills of Hems",
+    "tagline": "Hochwertige Mode, mit Sorgfalt gefertigt.",
+    "shopNow": "Jetzt einkaufen",
+    "featured": "Empfohlene Produkte",
+    "newArrivals": "Neuheiten"
+  },
+  "product": {
+    "addToCart": "In den Warenkorb",
+    "adding": "Wird hinzugefügt …",
+    "outOfStock": "Nicht verfügbar",
+    "soldOut": "Ausverkauft",
+    "inStock": "Verfügbar",
+    "lowStock": "Nur noch wenige verfügbar",
+    "selectVariant": "Variante wählen",
+    "selectSize": "Größe wählen",
+    "selectColor": "Farbe wählen",
+    "description": "Beschreibung",
+    "details": "Details",
+    "shipping": "Versand",
+    "youMayAlsoLike": "Das könnte dir auch gefallen",
+    "viewDetails": "Details ansehen",
+    "from": "ab {price}",
+    "regularPrice": "Regulärer Preis",
+    "salePrice": "Sale-Preis",
+    "b2bPrice": "B2B-Preis"
+  },
+  "collection": {
+    "title": "{title}",
+    "products": "{count, plural, one {# Produkt} other {# Produkte}}",
+    "filters": "Filter",
+    "sort": "Sortierung",
+    "sortBy": {
+      "relevance": "Relevanz",
+      "priceAsc": "Preis (aufsteigend)",
+      "priceDesc": "Preis (absteigend)",
+      "newest": "Neu hinzugefügt",
+      "bestSelling": "Bestseller"
+    },
+    "loadMore": "Mehr laden",
+    "noResults": "Keine Produkte gefunden",
+    "clearFilters": "Filter zurücksetzen"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "empty": "Dein Warenkorb ist leer.",
+    "emptyHint": "Stöbere im Shop und füge Produkte hinzu.",
+    "continueShopping": "Weiter einkaufen",
+    "subtotal": "Zwischensumme",
+    "shipping": "Versand",
+    "taxes": "Steuern",
+    "tax": "MwSt.",
+    "total": "Gesamt",
+    "checkout": "Zur Kasse",
+    "redirecting": "Du wirst zur Shopify-Kasse weitergeleitet …",
+    "remove": "Entfernen",
+    "quantity": "Menge",
+    "update": "Aktualisieren",
+    "lineSubtotal": "Zwischensumme",
+    "shippingNote": "Versandkosten werden an der Kasse berechnet."
+  },
+  "search": {
+    "placeholder": "Produkte durchsuchen …",
+    "noResults": "Keine Treffer für „{query}\".",
+    "resultsFor": "Ergebnisse für „{query}\"",
+    "suggested": "Vorschläge"
+  },
+  "account": {
+    "title": "Mein Konto",
+    "overview": "Übersicht",
+    "orders": "Bestellungen",
+    "addresses": "Adressen",
+    "settings": "Einstellungen",
+    "company": "Unternehmen",
+    "noOrders": "Du hast noch keine Bestellungen.",
+    "orderNumber": "Bestellung #{number}",
+    "orderDate": "Bestellt am {date}",
+    "orderTotal": "Gesamtbetrag",
+    "orderStatus": "Status",
+    "viewOrder": "Bestellung ansehen"
+  },
+  "b2b": {
+    "title": "Geschäftskunden",
+    "companyName": "Firma",
+    "selectLocation": "Standort wählen",
+    "paymentTerms": "Zahlungsziel",
+    "purchaseOrder": "Bestell-Nr.",
+    "quoteTitle": "Angebot anfragen",
+    "quoteDescription": "Stelle deine Wunschliste zusammen und unser Vertrieb meldet sich bei dir.",
+    "quoteSubmit": "Anfrage senden",
+    "quoteSuccess": "Danke! Wir melden uns innerhalb von 24 Stunden.",
+    "quoteError": "Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "disabledNotice": "Geschäftskundenfunktionen sind aktuell nicht aktiviert."
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgegangen. Bitte versuche es erneut.",
+    "notFound": "Seite nicht gefunden.",
+    "notFoundHint": "Die angefragte Seite existiert nicht oder wurde verschoben.",
+    "shopifyUnreachable": "Der Shop ist gerade nicht erreichbar.",
+    "validation": "Bitte überprüfe deine Eingaben.",
+    "required": "Pflichtfeld"
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "shipping": "Versand & Rückgabe",
+    "copyright": "© {year} Hills of Hems. Alle Rechte vorbehalten."
+  }
+}

@@ -86,7 +86,11 @@ export function authorizationUrl(opts: {
   codeChallenge: string;
   scopes?: string[];
 }) {
-  const scopes = opts.scopes ?? ["openid", "email", "customer-account-api:full"];
+  const scopes = opts.scopes ?? [
+    "openid",
+    "email",
+    "customer-account-api:full",
+  ];
   const url = new URL(`${baseUrl()}/auth/oauth/authorize`);
   url.searchParams.set("client_id", clientId());
   url.searchParams.set("response_type", "code");
@@ -134,7 +138,9 @@ export async function exchangeCode(opts: {
   };
 }
 
-export async function refreshSession(refreshToken: string): Promise<CustomerSession> {
+export async function refreshSession(
+  refreshToken: string,
+): Promise<CustomerSession> {
   const body = new URLSearchParams({
     grant_type: "refresh_token",
     client_id: clientId(),

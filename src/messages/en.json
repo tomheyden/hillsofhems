@@ -1,0 +1,138 @@
+{
+  "common": {
+    "brand": "Hills of Hems",
+    "loading": "Loading…",
+    "back": "Back",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "search": "Search",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "collections": "Collections",
+    "about": "About",
+    "contact": "Contact",
+    "account": "Account",
+    "cart": "Cart",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "language": "Language",
+    "b2b": "Business",
+    "skipToContent": "Skip to content"
+  },
+  "home": {
+    "title": "Hills of Hems",
+    "tagline": "Considered apparel, made to last.",
+    "shopNow": "Shop now",
+    "featured": "Featured products",
+    "newArrivals": "New arrivals"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "adding": "Adding…",
+    "outOfStock": "Out of stock",
+    "soldOut": "Sold out",
+    "inStock": "In stock",
+    "lowStock": "Only a few left",
+    "selectVariant": "Choose a variant",
+    "selectSize": "Choose a size",
+    "selectColor": "Choose a colour",
+    "description": "Description",
+    "details": "Details",
+    "shipping": "Shipping",
+    "youMayAlsoLike": "You may also like",
+    "viewDetails": "View details",
+    "from": "from {price}",
+    "regularPrice": "Regular price",
+    "salePrice": "Sale price",
+    "b2bPrice": "B2B price"
+  },
+  "collection": {
+    "title": "{title}",
+    "products": "{count, plural, one {# product} other {# products}}",
+    "filters": "Filters",
+    "sort": "Sort",
+    "sortBy": {
+      "relevance": "Relevance",
+      "priceAsc": "Price (low to high)",
+      "priceDesc": "Price (high to low)",
+      "newest": "Newest",
+      "bestSelling": "Best selling"
+    },
+    "loadMore": "Load more",
+    "noResults": "No products found.",
+    "clearFilters": "Clear filters"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "emptyHint": "Browse the shop and add some products.",
+    "continueShopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "taxes": "Taxes",
+    "tax": "VAT",
+    "total": "Total",
+    "checkout": "Checkout",
+    "redirecting": "Redirecting you to Shopify checkout…",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "update": "Update",
+    "lineSubtotal": "Subtotal",
+    "shippingNote": "Shipping is calculated at checkout."
+  },
+  "search": {
+    "placeholder": "Search products…",
+    "noResults": "No results for \"{query}\".",
+    "resultsFor": "Results for \"{query}\"",
+    "suggested": "Suggestions"
+  },
+  "account": {
+    "title": "My account",
+    "overview": "Overview",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "settings": "Settings",
+    "company": "Company",
+    "noOrders": "You have no orders yet.",
+    "orderNumber": "Order #{number}",
+    "orderDate": "Placed on {date}",
+    "orderTotal": "Total",
+    "orderStatus": "Status",
+    "viewOrder": "View order"
+  },
+  "b2b": {
+    "title": "Business",
+    "companyName": "Company",
+    "selectLocation": "Select location",
+    "paymentTerms": "Payment terms",
+    "purchaseOrder": "PO number",
+    "quoteTitle": "Request a quote",
+    "quoteDescription": "Tell us what you need and our sales team will follow up.",
+    "quoteSubmit": "Send request",
+    "quoteSuccess": "Thanks — we'll get back to you within 24 hours.",
+    "quoteError": "We couldn't send your request. Please try again.",
+    "disabledNotice": "B2B features are currently disabled."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "Page not found.",
+    "notFoundHint": "The page you're looking for doesn't exist or has moved.",
+    "shopifyUnreachable": "The shop is temporarily unreachable.",
+    "validation": "Please check your input.",
+    "required": "Required"
+  },
+  "footer": {
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "shipping": "Shipping & returns",
+    "copyright": "© {year} Hills of Hems. All rights reserved."
+  }
+}

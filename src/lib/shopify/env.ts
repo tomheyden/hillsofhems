@@ -11,7 +11,9 @@ import { z } from "zod";
 const publicSchema = z.object({
   SHOPIFY_STORE_DOMAIN: z.string().min(1, "SHOPIFY_STORE_DOMAIN is required"),
   SHOPIFY_STOREFRONT_API_VERSION: z.string().default("2025-01"),
-  SHOPIFY_STOREFRONT_API_TOKEN: z.string().min(1, "SHOPIFY_STOREFRONT_API_TOKEN is required"),
+  SHOPIFY_STOREFRONT_API_TOKEN: z
+    .string()
+    .min(1, "SHOPIFY_STOREFRONT_API_TOKEN is required"),
   NEXT_PUBLIC_SITE_URL: z.string().url().default("http://localhost:3000"),
   NEXT_PUBLIC_DEFAULT_LOCALE: z.enum(["de", "en"]).default("de"),
   NEXT_PUBLIC_CURRENCY: z.string().default("EUR"),
