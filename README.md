@@ -23,12 +23,12 @@ pnpm dev
 
 ## Tokens — where to get them
 
-| Variable                            | Where                                                                |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| `SHOPIFY_STOREFRONT_API_TOKEN`      | Shopify Admin → Apps → Develop apps → Headless channel → Storefront  |
-| `SHOPIFY_ADMIN_API_TOKEN`           | same app → Admin API integration (server-only)                       |
-| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_*` | Sales channels → Headless → Customer Accounts                        |
-| `SHOPIFY_WEBHOOK_SECRET`            | Shopify Admin → Notifications → Webhooks → "Reveal secret"           |
+| Variable                            | Where                                                               |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `SHOPIFY_STOREFRONT_API_TOKEN`      | Shopify Admin → Apps → Develop apps → Headless channel → Storefront |
+| `SHOPIFY_ADMIN_API_TOKEN`           | same app → Admin API integration (server-only)                      |
+| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_*` | Sales channels → Headless → Customer Accounts                       |
+| `SHOPIFY_WEBHOOK_SECRET`            | Shopify Admin → Notifications → Webhooks → "Reveal secret"          |
 
 The Storefront token is public. Admin and Customer Account tokens are secrets —
 they must never end up in a client bundle.

@@ -1,0 +1,62 @@
+query getCollections($first: Int = 50) {
+  collections(first: $first, sortKey: TITLE) {
+    nodes {
+      id
+      handle
+      title
+      description
+      image {
+        ...Image
+      }
+    }
+  }
+}
+
+query getCollectionByHandle(
+  $handle: String!
+  $first: Int = 24
+  $after: String
+  $filters: [ProductFilter!]
+  $sortKey: ProductCollectionSortKeys = COLLECTION_DEFAULT
+  $reverse: Boolean = false
+) {
+  collection(handle: $handle) {
+    id
+    handle
+    title
+    description
+    descriptionHtml
+    seo {
+      ...SeoFields
+    }
+    image {
+      ...Image
+    }
+    products(
+      first: $first
+      after: $after
+      filters: $filters
+      sortKey: $sortKey
+      reverse: $reverse
+    ) {
+      filters {
+        id
+        label
+        type
+        values {
+          id
+          label
+          count
+          input
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        ...ProductCard
+      }
+    }
+  }
+}

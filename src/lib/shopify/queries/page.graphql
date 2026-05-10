@@ -1,0 +1,14 @@
+query getPageByHandle($handle: String!) {
+  page(handle: $handle) {
+    id
+    handle
+    title
+    body
+    bodySummary
+    seo {
+      ...SeoFields
+    }
+    createdAt
+    updatedAt
+  }
+}

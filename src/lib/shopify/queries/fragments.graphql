@@ -1,0 +1,105 @@
+fragment Money on MoneyV2 {
+  amount
+  currencyCode
+}
+
+fragment Image on Image {
+  id
+  url
+  altText
+  width
+  height
+}
+
+fragment SeoFields on SEO {
+  title
+  description
+}
+
+fragment ProductCard on Product {
+  id
+  handle
+  title
+  vendor
+  productType
+  availableForSale
+  tags
+  featuredImage {
+    ...Image
+  }
+  priceRange {
+    minVariantPrice {
+      ...Money
+    }
+    maxVariantPrice {
+      ...Money
+    }
+  }
+  compareAtPriceRange {
+    minVariantPrice {
+      ...Money
+    }
+  }
+}
+
+fragment ProductVariantFields on ProductVariant {
+  id
+  title
+  sku
+  availableForSale
+  quantityAvailable
+  selectedOptions {
+    name
+    value
+  }
+  price {
+    ...Money
+  }
+  compareAtPrice {
+    ...Money
+  }
+  unitPrice {
+    ...Money
+  }
+  image {
+    ...Image
+  }
+}
+
+fragment ProductDetail on Product {
+  id
+  handle
+  title
+  description
+  descriptionHtml
+  vendor
+  productType
+  availableForSale
+  tags
+  seo {
+    ...SeoFields
+  }
+  options {
+    id
+    name
+    values
+  }
+  priceRange {
+    minVariantPrice {
+      ...Money
+    }
+    maxVariantPrice {
+      ...Money
+    }
+  }
+  images(first: 20) {
+    nodes {
+      ...Image
+    }
+  }
+  variants(first: 100) {
+    nodes {
+      ...ProductVariantFields
+    }
+  }
+}

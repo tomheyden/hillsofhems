@@ -1,0 +1,149 @@
+fragment CartLine on CartLine {
+  id
+  quantity
+  cost {
+    totalAmount {
+      ...Money
+    }
+    amountPerQuantity {
+      ...Money
+    }
+    compareAtAmountPerQuantity {
+      ...Money
+    }
+  }
+  merchandise {
+    ... on ProductVariant {
+      id
+      title
+      sku
+      availableForSale
+      image {
+        ...Image
+      }
+      price {
+        ...Money
+      }
+      product {
+        id
+        handle
+        title
+        featuredImage {
+          ...Image
+        }
+      }
+      selectedOptions {
+        name
+        value
+      }
+    }
+  }
+}
+
+fragment CartFields on Cart {
+  id
+  checkoutUrl
+  totalQuantity
+  buyerIdentity {
+    countryCode
+    email
+    phone
+    customer {
+      id
+      email
+    }
+  }
+  cost {
+    subtotalAmount {
+      ...Money
+    }
+    totalAmount {
+      ...Money
+    }
+    totalTaxAmount {
+      ...Money
+    }
+    totalDutyAmount {
+      ...Money
+    }
+  }
+  lines(first: 100) {
+    nodes {
+      ...CartLine
+    }
+  }
+}
+
+query getCart($id: ID!) {
+  cart(id: $id) {
+    ...CartFields
+  }
+}
+
+mutation cartCreate($input: CartInput) {
+  cartCreate(input: $input) {
+    cart {
+      ...CartFields
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}
+
+mutation cartLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) {
+  cartLinesAdd(cartId: $cartId, lines: $lines) {
+    cart {
+      ...CartFields
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}
+
+mutation cartLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+  cartLinesUpdate(cartId: $cartId, lines: $lines) {
+    cart {
+      ...CartFields
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}
+
+mutation cartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
+  cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+    cart {
+      ...CartFields
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}
+
+mutation cartBuyerIdentityUpdate(
+  $cartId: ID!
+  $buyerIdentity: CartBuyerIdentityInput!
+) {
+  cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
+    cart {
+      ...CartFields
+    }
+    userErrors {
+      code
+      field
+      message
+    }
+  }
+}

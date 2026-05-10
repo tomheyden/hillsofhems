@@ -1,0 +1,27 @@
+query getShop {
+  shop {
+    name
+    description
+    primaryDomain {
+      url
+      host
+    }
+    paymentSettings {
+      currencyCode
+      acceptedCardBrands
+      enabledPresentmentCurrencies
+    }
+    brand {
+      slogan
+      shortDescription
+      logo {
+        image {
+          url
+          altText
+          width
+          height
+        }
+      }
+    }
+  }
+}

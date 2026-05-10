@@ -1,1 +1,8 @@
-pnpm exec lint-staged
+#!/usr/bin/env sh
+# Ensure pnpm + node-managed CLIs are findable from a GUI git client.
+export PATH="/Users/tomheyden/Library/pnpm/bin:$PATH:./node_modules/.bin"
+if command -v pnpm >/dev/null 2>&1; then
+  pnpm exec lint-staged
+else
+  npx lint-staged
+fi

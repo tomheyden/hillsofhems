@@ -1,0 +1,42 @@
+query getProductByHandle($handle: String!) {
+  product(handle: $handle) {
+    ...ProductDetail
+  }
+}
+
+query getProductsByCollection(
+  $handle: String!
+  $first: Int = 24
+  $after: String
+) {
+  collection(handle: $handle) {
+    products(first: $first, after: $after) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        ...ProductCard
+      }
+    }
+  }
+}
+
+query getProductRecommendations($productId: ID!) {
+  productRecommendations(productId: $productId) {
+    ...ProductCard
+  }
+}
+
+query getAllProductHandles($first: Int = 250, $after: String) {
+  products(first: $first, after: $after, sortKey: UPDATED_AT) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      handle
+      updatedAt
+    }
+  }
+}
