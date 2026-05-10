@@ -45,8 +45,7 @@ export function VariantSelector({ options, variants, onSelect }: Props) {
   const t = useTranslations("product");
 
   const initial = useMemo<Record<string, string>>(() => {
-    const first =
-      variants.find((v) => v.availableForSale) ?? variants[0];
+    const first = variants.find((v) => v.availableForSale) ?? variants[0];
     if (!first) return {};
     return Object.fromEntries(
       first.selectedOptions.map((o) => [o.name, o.value]),

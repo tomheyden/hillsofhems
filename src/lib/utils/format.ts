@@ -1,6 +1,9 @@
 import { publicEnv } from "@/lib/shopify/env";
 
-type MoneyLike = { amount: string | number; currencyCode?: string } | null | undefined;
+type MoneyLike =
+  | { amount: string | number; currencyCode?: string }
+  | null
+  | undefined;
 
 export function formatMoney(money: MoneyLike, locale: string) {
   if (!money) return "";

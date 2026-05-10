@@ -1,11 +1,23 @@
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { Search, ShoppingBag, User } from "lucide-react";
+import { Search, User } from "lucide-react";
 
 import { Link } from "@/lib/i18n/navigation";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { getCart } from "@/lib/shopify/cart";
+
+async function readCartQuantity(): Promise<number> {
+  const store = await cookies();
+  const id = store.get("hoh_cart")?.value;
+  if (!id) return 0;
+  const cart = await getCart(id);
+  return cart?.totalQuantity ?? 0;
+}
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
+  const quantity = await readCartQuantity();
 
   return (
     <header className="border-b sticky top-0 bg-background/80 backdrop-blur z-40">
@@ -51,13 +63,7 @@ export async function SiteHeader() {
           >
             <User className="size-4" aria-hidden />
           </Link>
-          <Link
-            href="/cart"
-            aria-label={t("cart")}
-            className="rounded-md p-2 hover:bg-muted"
-          >
-            <ShoppingBag className="size-4" aria-hidden />
-          </Link>
+          <CartDrawer quantity={quantity} />
           <LocaleSwitcher />
         </div>
       </div>

@@ -32,8 +32,7 @@ export function BuyForm({ options, variants }: Props) {
     });
   }
 
-  const disabled =
-    !selected || !selected.availableForSale || pending;
+  const disabled = !selected || !selected.availableForSale || pending;
 
   return (
     <div className="space-y-6">

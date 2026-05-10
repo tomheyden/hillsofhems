@@ -35,7 +35,11 @@ type CollectionResult = {
   };
 } | null;
 
-async function fetchCollection(handle: string, sortKey?: string, reverse?: boolean) {
+async function fetchCollection(
+  handle: string,
+  sortKey?: string,
+  reverse?: boolean,
+) {
   const sdk = storefront({ tags: [`collection:${handle}`] });
   try {
     const { collection } = (await sdk.getCollectionByHandle({
@@ -122,10 +126,7 @@ export default async function CollectionPage({
       </header>
 
       {collection.products.nodes.length > 0 ? (
-        <CollectionGrid
-          products={collection.products.nodes}
-          locale={locale}
-        />
+        <CollectionGrid products={collection.products.nodes} locale={locale} />
       ) : (
         <p className="text-muted-foreground py-20 text-center">
           {t("noResults")}
@@ -162,10 +163,7 @@ function CollectionSort({ active }: { active?: string }) {
           </option>
         ))}
       </select>
-      <button
-        type="submit"
-        className="text-xs underline text-muted-foreground"
-      >
+      <button type="submit" className="text-xs underline text-muted-foreground">
         apply
       </button>
     </form>

@@ -24,7 +24,9 @@ type ShopifyCart = {
 
 const tag = (id?: string) => (id ? [`cart:${id}`, "cart"] : ["cart"]);
 
-export async function ensureCart(existingCartId?: string): Promise<ShopifyCart> {
+export async function ensureCart(
+  existingCartId?: string,
+): Promise<ShopifyCart> {
   if (existingCartId) {
     try {
       const sdk = storefront({ tags: tag(existingCartId) });
