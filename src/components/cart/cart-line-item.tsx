@@ -56,10 +56,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
     .join(" · ");
 
   return (
-    <li
-      className="flex gap-4 py-4"
-      data-pending={pending ? "true" : undefined}
-    >
+    <li className="flex gap-4 py-4" data-pending={pending ? "true" : undefined}>
       <Link
         href={`/products/${line.merchandise.product.handle}`}
         className="flex-shrink-0 size-20 relative bg-muted rounded overflow-hidden"
@@ -68,7 +65,9 @@ export function CartLineItem({ line }: { line: CartLine }) {
         {line.merchandise.image?.url && (
           <Image
             src={line.merchandise.image.url}
-            alt={line.merchandise.image.altText ?? line.merchandise.product.title}
+            alt={
+              line.merchandise.image.altText ?? line.merchandise.product.title
+            }
             fill
             sizes="80px"
             className="object-cover"
