@@ -103,7 +103,9 @@ async function finishCallback(req: Request) {
   store.delete(STATE_COOKIE);
 
   const env = publicEnv();
-  return NextResponse.redirect(`${env.NEXT_PUBLIC_SITE_URL}${stateObj.returnTo}`);
+  return NextResponse.redirect(
+    `${env.NEXT_PUBLIC_SITE_URL}${stateObj.returnTo}`,
+  );
 }
 
 async function doLogout(req: Request) {
@@ -113,7 +115,10 @@ async function doLogout(req: Request) {
   // Best-effort: hit Shopify's logout URL if configured, otherwise just clear
   // the local session.
   try {
-    const target = logoutUrl(undefined, `${env.NEXT_PUBLIC_SITE_URL}${returnTo}`);
+    const target = logoutUrl(
+      undefined,
+      `${env.NEXT_PUBLIC_SITE_URL}${returnTo}`,
+    );
     await clearSession();
     return NextResponse.redirect(target);
   } catch {

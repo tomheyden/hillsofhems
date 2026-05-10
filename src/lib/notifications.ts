@@ -17,12 +17,17 @@ type Email = {
   replyTo?: string;
 };
 
-export async function sendEmail(email: Email): Promise<{ ok: boolean; error?: string }> {
+export async function sendEmail(
+  email: Email,
+): Promise<{ ok: boolean; error?: string }> {
   const env = serverEnv();
   if (!env.RESEND_API_KEY) {
     // In dev, log so the developer can see what would have been sent.
     if (process.env.NODE_ENV !== "production") {
-      console.warn("[notifications] No RESEND_API_KEY — would have sent:", email);
+      console.warn(
+        "[notifications] No RESEND_API_KEY — would have sent:",
+        email,
+      );
       return { ok: true };
     }
     return { ok: false, error: "RESEND_API_KEY not configured" };

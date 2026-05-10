@@ -12,17 +12,14 @@ import { submitQuoteAction } from "./actions";
 export function QuoteForm() {
   const t = useTranslations("b2b");
   const tErrors = useTranslations("errors");
-  const [state, action, pending] = useActionState(submitQuoteAction, null as
-    | { ok: true }
-    | { ok: false; error: string }
-    | null);
+  const [state, action, pending] = useActionState(
+    submitQuoteAction,
+    null as { ok: true } | { ok: false; error: string } | null,
+  );
 
   if (state?.ok) {
     return (
-      <div
-        role="status"
-        className="rounded-md border bg-muted/50 p-6 text-sm"
-      >
+      <div role="status" className="rounded-md border bg-muted/50 p-6 text-sm">
         {t("quoteSuccess")}
       </div>
     );

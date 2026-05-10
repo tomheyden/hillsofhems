@@ -15,7 +15,9 @@ type Order = {
 };
 
 async function fetchOrders(): Promise<Order[]> {
-  const session = await import("@/lib/auth/session").then((m) => m.getValidSession());
+  const session = await import("@/lib/auth/session").then((m) =>
+    m.getValidSession(),
+  );
   if (!session) return [];
   try {
     const client = customerGraphQL(session);
@@ -86,13 +88,10 @@ export default async function OrdersPage({
               </div>
               <div className="text-right">
                 <p className="tabular-nums">
-                  {new Intl.NumberFormat(
-                    locale === "de" ? "de-DE" : "en-GB",
-                    {
-                      style: "currency",
-                      currency: order.totalPrice.currencyCode,
-                    },
-                  ).format(parseFloat(order.totalPrice.amount))}
+                  {new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-GB", {
+                    style: "currency",
+                    currency: order.totalPrice.currencyCode,
+                  }).format(parseFloat(order.totalPrice.amount))}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {order.financialStatus}
