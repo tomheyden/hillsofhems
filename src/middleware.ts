@@ -30,7 +30,9 @@ export default function middleware(req: NextRequest) {
   if (
     req.nextUrl.pathname.startsWith("/api") ||
     req.nextUrl.pathname.startsWith("/_next") ||
-    req.nextUrl.pathname.match(/\.(?:ico|png|jpg|jpeg|svg|webp|avif|js|css|woff2?)$/)
+    req.nextUrl.pathname.match(
+      /\.(?:ico|png|jpg|jpeg|svg|webp|avif|js|css|woff2?)$/,
+    )
   ) {
     return NextResponse.next();
   }
@@ -69,7 +71,5 @@ export default function middleware(req: NextRequest) {
 export const config = {
   // Match every path except _next assets and static files. The intl middleware
   // handles locale prefixing for the rest.
-  matcher: [
-    "/((?!_next|api/auth|api/revalidate|api/healthz|.*\\..*).*)",
-  ],
+  matcher: ["/((?!_next|api/auth|api/revalidate|api/healthz|.*\\..*).*)"],
 };
