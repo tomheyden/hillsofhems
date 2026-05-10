@@ -1,0 +1,12 @@
+node_modules
+.next
+.vercel
+.turbo
+dist
+build
+out
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+src/lib/shopify/types.generated.ts
