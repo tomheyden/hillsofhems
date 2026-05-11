@@ -30,7 +30,9 @@ describe("formatMoney", () => {
 
   it("returns empty string for invalid amount", async () => {
     const { formatMoney } = await import("@/lib/utils/format");
-    expect(formatMoney({ amount: "not-a-number", currencyCode: "EUR" }, "de")).toBe("");
+    expect(
+      formatMoney({ amount: "not-a-number", currencyCode: "EUR" }, "de"),
+    ).toBe("");
   });
 });
 

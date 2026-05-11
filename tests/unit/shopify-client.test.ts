@@ -51,9 +51,9 @@ describe("Storefront client", () => {
   });
 
   it("SDK proxy throws a helpful error when codegen hasn't run", async () => {
-    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response("{}", { status: 200 }),
-    );
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response("{}", { status: 200 }));
     const { storefront } = await import("@/lib/shopify/client");
     const sdk = storefront();
     await expect(sdk.getShop()).rejects.toThrow(/pnpm codegen/);
