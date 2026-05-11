@@ -24,9 +24,9 @@ into the SDK at runtime surfaces the missing-codegen state.
 
 ## Consequences
 
-- The first `pnpm codegen` run after tokens land *replaces* this file. Do
+- The first `pnpm codegen` run after tokens land _replaces_ this file. Do
   not add hand-written types here — they will be lost.
 - The Playwright happy-path test skips when `SHOPIFY_STOREFRONT_API_TOKEN`
   is missing, so CI without secrets still passes.
 - Tests verify the stub behaviour: `sdk.getShop()` rejects with `/pnpm
-  codegen/` in `tests/unit/shopify-client.test.ts`.
+codegen/` in `tests/unit/shopify-client.test.ts`.

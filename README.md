@@ -26,12 +26,12 @@ loudly with `run pnpm codegen`.
 
 ## Tokens — where to get them
 
-| Variable                            | Where                                                                |
-| ----------------------------------- | -------------------------------------------------------------------- |
-| `SHOPIFY_STOREFRONT_API_TOKEN`      | Shopify Admin → Apps → Develop apps → Headless channel → Storefront  |
-| `SHOPIFY_ADMIN_API_TOKEN`           | same app → Admin API integration (server-only)                       |
-| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_*` | Sales channels → Headless → Customer Accounts                        |
-| `SHOPIFY_WEBHOOK_SECRET`            | Shopify Admin → Notifications → Webhooks → "Reveal secret"           |
+| Variable                            | Where                                                               |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| `SHOPIFY_STOREFRONT_API_TOKEN`      | Shopify Admin → Apps → Develop apps → Headless channel → Storefront |
+| `SHOPIFY_ADMIN_API_TOKEN`           | same app → Admin API integration (server-only)                      |
+| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_*` | Sales channels → Headless → Customer Accounts                       |
+| `SHOPIFY_WEBHOOK_SECRET`            | Shopify Admin → Notifications → Webhooks → "Reveal secret"          |
 
 The Storefront token is public. Admin and Customer Account tokens are secrets
 — they are gated behind `import "server-only"` and the build will fail if
@@ -110,13 +110,13 @@ When the Shopify store has the B2B/Plus feature enabled:
 
 Subscribe in Shopify Admin → Notifications → Webhooks:
 
-| Topic                     | URL                                       |
-| ------------------------- | ----------------------------------------- |
+| Topic                     | URL                                      |
+| ------------------------- | ---------------------------------------- |
 | `products/update`         | `https://hillsofhems.com/api/revalidate` |
-| `products/create`         | same                                      |
-| `collections/update`      | same                                      |
-| `collections/create`      | same                                      |
-| `inventory_levels/update` | same                                      |
+| `products/create`         | same                                     |
+| `collections/update`      | same                                     |
+| `collections/create`      | same                                     |
+| `inventory_levels/update` | same                                     |
 
 Set the same secret in `SHOPIFY_WEBHOOK_SECRET`. The route verifies the
 `X-Shopify-Hmac-Sha256` header with `crypto.timingSafeEqual`.
@@ -126,12 +126,12 @@ Set the same secret in `SHOPIFY_WEBHOOK_SECRET`. The route verifies the
 The project is Vercel-native — drop it into the Vercel dashboard or run
 `vercel` from the CLI. Per route:
 
-| Route                          | Runtime       | Why                                |
-| ------------------------------ | ------------- | ---------------------------------- |
-| `/api/auth/[...customer]`      | `nodejs`      | reads + writes httpOnly cookies    |
-| `/api/revalidate`              | `nodejs`      | uses `node:crypto` for HMAC        |
-| `/api/healthz`                 | `edge`        | trivial JSON                       |
-| everything else                | Fluid Compute | default — RSC, Server Actions, etc |
+| Route                     | Runtime       | Why                                |
+| ------------------------- | ------------- | ---------------------------------- |
+| `/api/auth/[...customer]` | `nodejs`      | reads + writes httpOnly cookies    |
+| `/api/revalidate`         | `nodejs`      | uses `node:crypto` for HMAC        |
+| `/api/healthz`            | `edge`        | trivial JSON                       |
+| everything else           | Fluid Compute | default — RSC, Server Actions, etc |
 
 Env vars: `vercel env pull .env.local` once the project is linked to fetch
 the matching set.
